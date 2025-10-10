@@ -50,7 +50,7 @@ const Sidebar = ({ activeItem, setActiveItem }) => {
       {/* Settings at Bottom */}
       <button
         onClick={() => setActiveItem('settings')}
-        className={`flex items-center gap-4 px-6 py-4 border-t border-[#3a7093] transition-colors ${
+        className={`flex items-center gap-4 px-6 py-4 transition-colors ${
           activeItem === 'settings' 
             ? 'bg-[#1e4a63] border-l-4 border-[#FDB71A]' 
             : 'hover:bg-[#3a7093]'
