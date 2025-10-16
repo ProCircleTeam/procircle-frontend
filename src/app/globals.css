@@ -3,6 +3,37 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --pc-color-primary: #1F507B;
+  --pc-color-black: #000000E5;
+  --pc-color-white: #FFFFFF;
+  --pc-color-border: #CFCFCF;
+  --pc-color-smoke-gray: #f5f5f5;
+  --pc-color-charcoal: #525356;
+  --pc-color-text-secondary: #7D7D7D;
+  --pc-color-danger: #e63946;
+
+   /* Font Weights */
+  --pc-font-weight-thin: 100;
+  --pc-font-weight-extra-light: 200;
+  --pc-font-weight-light: 300;
+  --pc-font-weight-regular: 400;
+  --pc-font-weight-medium: 500;
+  --pc-font-weight-semi-bold: 600;
+  --pc-font-weight-bold: 700;
+  --pc-font-weight-extra-bold: 800;
+
+   /* Font Sizes */
+  --pc-font-size-xs: 0.75rem;   
+  --pc-font-size-sm: 0.875rem;  
+  --pc-font-size-base: 1rem;     
+  --pc-font-size-lg: 1.125rem;  
+  --pc-font-size-xl: 1.25rem;   
+  --pc-font-size-2xl: 1.5rem;    
+  --pc-font-size-3xl: 1.875rem;  
+  --pc-font-size-4xl: 2.25rem;  
+  --pc-font-size-5xl: 3rem;     
+  --pc-font-size-6xl: 3.75rem;  
+
 }
 
 @theme inline {
