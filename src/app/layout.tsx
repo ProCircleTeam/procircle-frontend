@@ -1,7 +1,6 @@
 import "./globals.css";
-import Sidebar from "@/modules/Sidebar";
+import { ToastProvider } from '@/components/toast-provider';
 
-import { CssBaseline } from '@mui/material';
 
 export const metadata = {
   title: "ProCircle Dashboard",
@@ -12,8 +11,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className="flex min-h-screen bg-gray-50 text-gray-800">
-        <CssBaseline />
-        <Sidebar />
+        <ToastProvider />
         <main className="flex-1 p-8 overflow-y-auto">{children}</main>
       </body>
     </html>
