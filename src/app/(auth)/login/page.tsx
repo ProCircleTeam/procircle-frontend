@@ -9,7 +9,6 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Label } from "@/components/ui/label";
 import { ClipLoader } from "react-spinners";
-import axiosInstance from "@/lib/http";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { setAxiosHeader } from "@/lib/http";
@@ -23,18 +22,34 @@ export default function Login() {
   const handleOnClick = useCallback(async () => {
     setSubmitting(true);
     try {
-      const response = await axiosInstance.post("/auth/signin", {
-        identifier: email,
-        password,
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          identifier: email,
+          password,
+        }),
       });
-      setSubmitting(false);
-      setAxiosHeader(response.data.data.token);
-      router.replace("/");
+
+      const data = await response.json();
+
+      if (response.ok) {
+        if (data.token) {
+          setAxiosHeader(data.token);
+        }
+
+        router.replace("/");
+      } else {
+        throw new Error(data.error || data.message || "Authentication failed");
+      }
     } catch (err: any) {
-      toast.error(err?.response?.data?.message || "An error occured!");
+      toast.error(err?.message || "An error occurred!");
+    } finally {
       setSubmitting(false);
     }
-  }, [email, password]);
+  }, [email, password, router]);
 
   return (
     <div className="flex">
