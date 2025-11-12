@@ -57,7 +57,12 @@ const Sidebar = ({
               onClick={async () => {
                 if (item.id === "logout") {
                   localStorage.clear();
-                  router.replace("/login");
+                  const response = await fetch("/api/auth/logout", {
+                    method: "POST",
+                  });
+                  if (response.ok) {
+                    router.replace("/login");
+                  }
                   return;
                 } else if (item.id === "pairing") {
                   if (pairing) {
